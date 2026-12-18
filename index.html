@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#F5F1EA">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artizan — Furrë artizanale në Prishtinë</title>
+<meta name="description" content="Artizan, furrë artizanale në Prishtinë. Sourdough, kroasanë, bageta, çabata, brioshe, sanduiçe, kafe e çaj turk. Hapur çdo ditë 7:00 – 23:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 60 / 30 / 10 */
+    --cream:#F5F1EA;        /* 60% — page background */
+    --sand:#D7C9B8;         /* 30% — surfaces, cards */
+    --tan:#B2967D;          /* 30% — lines, ornaments */
+    --brown:#7D5A44;        /* 10% — accent */
+    --espresso:#4A342A;     /* text + deep bands */
+    --cream-2:#ECE4D8;      /* alternate section tint (sand on cream) */
+    --muted:rgba(74,52,42,.74);
+    --line:rgba(125,90,68,.22);
+    --aqua:var(--brown);    /* legacy alias */
+    --ink:var(--espresso);  /* legacy alias */
+    --radius:20px;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Manrope',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  ::selection{background:var(--brown);color:var(--cream)}
+  body{background:var(--cream);color:var(--espresso);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1200px,92vw);margin-inline:auto}
+  .eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brown);font-weight:700;display:inline-flex;align-items:center;gap:.6rem}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--tan)}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em}
+  h2{font-size:clamp(2.1rem,4.6vw,3.6rem);margin:.8rem 0 1rem}
+  h2 em,h1 em{font-style:italic;font-weight:400;color:var(--brown)}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:56ch}
+  section{padding:clamp(80px,11vw,140px) 0}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .25s,background .25s,color .25s,border-color .25s;cursor:pointer;border:1.5px solid transparent}
+  .btn-aqua{background:var(--espresso);color:var(--cream)}
+  .btn-aqua:hover{transform:translateY(-2px);background:var(--brown)}
+  .btn-ghost{border-color:var(--tan);color:var(--espresso)}
+  .btn-ghost:hover{border-color:var(--brown);color:var(--brown);background:rgba(215,201,184,.35)}
+  .btn svg{width:18px;height:18px}
+
+  /* nav */
+  .nav{position:fixed;inset:0 0 auto;z-index:50}
+  .topbar{height:38px;display:flex;align-items:center;font-size:.78rem;color:var(--sand);background:var(--espresso);transition:margin-top .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
+  .topbar span,.topbar a{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+  .topbar svg{width:14px;height:14px;color:var(--tan)}
+  .topbar a:hover{color:var(--cream)}
+  .tb-dot{width:7px;height:7px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 3px rgba(215,201,184,.22)}
+  .tb-dot.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--tan)}
+  .tb-right{display:flex;gap:1.6rem}
+  .nav.scrolled .topbar{margin-top:-38px;opacity:0}
+  .nav-bar{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .55rem .5rem 1rem;border-radius:999px;background:rgba(245,241,234,.72);border:1px solid rgba(178,150,125,.35);backdrop-filter:blur(14px) saturate(140%);transition:background .4s,box-shadow .4s,border-color .4s}
+  .nav.scrolled .nav-bar{background:rgba(245,241,234,.94);border-color:rgba(178,150,125,.45);box-shadow:0 22px 44px -22px rgba(74,52,42,.45)}
+  .logo{display:flex;align-items:center;gap:.75rem}
+  .logo-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--espresso);color:var(--sand);flex-shrink:0;box-shadow:0 0 0 4px rgba(178,150,125,.25);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .logo:hover .logo-mark{transform:rotate(-14deg)}
+  .logo-mark svg{width:30px;height:30px}
+  .logo-text{display:flex;flex-direction:column;line-height:1}
+  .logo-text b{font-family:var(--serif);font-size:1.5rem;font-weight:700;letter-spacing:.01em;color:var(--espresso)}
+  .logo-text small{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--brown);font-weight:700;margin-top:.3rem}
+  .nav-links{display:flex;gap:.15rem;font-weight:600;font-size:.92rem;padding:.3rem;border-radius:999px;background:rgba(215,201,184,.45);border:1px solid rgba(178,150,125,.25)}
+  .nav-links a{position:relative;padding:.55rem 1.05rem;border-radius:999px;color:var(--muted);transition:color .25s,background .25s}
+  .nav-links a:hover{color:var(--espresso);background:rgba(245,241,234,.7)}
+  .nav-links a.active{color:var(--cream);background:var(--espresso)}
+  .nav-cta{display:flex;gap:.5rem;align-items:center}
+  .icon-btn{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--tan);color:var(--brown);transition:background .25s,color .25s,border-color .25s}
+  .icon-btn:hover{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+  .icon-btn svg{width:19px;height:19px}
+  .nav-cta .btn{padding:.78rem 1.3rem;font-size:.88rem}
+  .burger{display:none;width:46px;height:46px;border-radius:50%;background:rgba(215,201,184,.5);border:1px solid var(--tan);color:var(--espresso);cursor:pointer;place-items:center}
+  .burger svg{width:22px;height:22px}
+  .mobile-menu{display:none}
+
+  /* hero */
+  .hero{min-height:100vh;padding:180px 0 80px;display:flex;align-items:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:820px;height:820px;right:-240px;top:-200px;background:radial-gradient(circle,rgba(215,201,184,.85),transparent 65%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center;position:relative}
+  .hero h1{font-size:clamp(3rem,7.4vw,6.4rem);margin:1.2rem 0 1.4rem}
+  .hero .lead{font-size:1.15rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
+  .hero-meta b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--brown);font-weight:600}
+  .hero-meta small{color:var(--muted);font-size:.85rem}
+  .hero-visual{position:relative;aspect-ratio:4/5}
+  .hero-visual .main{position:absolute;inset:0 0 0 12%;border-radius:200px 200px var(--radius) var(--radius);overflow:hidden;box-shadow:0 40px 80px -20px rgba(74,52,42,.45)}
+  .hero-visual .main img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);animation:slowzoom 18s ease-in-out infinite alternate}
+  @keyframes slowzoom{to{transform:scale(1.14)}}
+  .hero-visual .small{position:absolute;left:0;bottom:8%;width:42%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--cream);box-shadow:0 20px 40px -10px rgba(74,52,42,.45)}
+  .hero-visual .small img{width:100%;height:100%;object-fit:cover}
+  .rating-card{position:absolute;right:-12px;top:10%;background:var(--espresso);color:var(--cream);padding:1rem 1.3rem;border-radius:16px;box-shadow:0 20px 40px -12px rgba(74,52,42,.55);display:flex;align-items:center;gap:.9rem}
+  .rating-card .score{font-family:var(--serif);font-size:2.2rem;font-weight:700;line-height:1}
+  .stars{color:var(--brown);letter-spacing:2px;font-size:.95rem}
+  .rating-card .stars{color:var(--sand)}
+  .rating-card small{color:var(--sand);font-size:.8rem;display:block}
+  .status{display:inline-flex;align-items:center;gap:.85rem;padding:.32rem 1.15rem .32rem .32rem;border-radius:999px;background:rgba(215,201,184,.45);border:1px solid rgba(178,150,125,.45);font-size:.9rem;color:var(--espresso)}
+  .status-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.38rem .85rem;border-radius:999px;background:var(--brown);color:var(--cream);font-weight:800;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+  .status-text{font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:.01em}
+  .status-text b{font-style:normal;font-weight:600;color:var(--brown)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 0 rgba(245,241,234,.7);animation:pulse 2s infinite}
+  .status.is-closed .status-badge{background:transparent;color:var(--brown);box-shadow:inset 0 0 0 1px var(--brown)}
+  .status.is-closed .dot{background:var(--brown);animation:none;opacity:.8}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(245,241,234,0)}100%{box-shadow:0 0 0 0 rgba(245,241,234,0)}}
+
+  /* marquee */
+  .marquee{background:var(--espresso);color:var(--cream);padding:22px 0;overflow:hidden;white-space:nowrap}
+  .marquee-track{display:inline-flex;gap:3rem;animation:scroll 38s linear infinite;font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.9rem);font-style:italic}
+  .marquee-track span{display:inline-flex;align-items:center;gap:3rem}
+  .marquee-track span::after{content:"✦";color:var(--tan);font-style:normal;font-size:.9em}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* about */
+  .about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:5rem;align-items:center}
+  .about-img{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;box-shadow:0 30px 60px -25px rgba(74,52,42,.45)}
+  .about-img img{width:100%;height:100%;object-fit:cover}
+  .about-img .tag{position:absolute;left:1.2rem;bottom:1.2rem;background:rgba(74,52,42,.88);color:var(--cream);backdrop-filter:blur(6px);padding:.7rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+  .pillar{background:var(--sand);border-radius:16px;padding:1.4rem}
+  .pillar svg{width:28px;height:28px;color:var(--brown);margin-bottom:.8rem}
+  .pillar h3{font-size:1.15rem;margin-bottom:.35rem}
+  .pillar p{font-size:.88rem;color:var(--espresso);opacity:.85}
+
+  /* oven / bakery counter */
+  .oven{background:var(--cream-2)}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3.2rem}
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:1rem}
+  .tile{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--sand)}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .tile:hover img{transform:scale(1.07)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(74,52,42,.9),transparent 55%)}
+  .tile figcaption{position:absolute;left:1.3rem;right:1.3rem;bottom:1.2rem;z-index:1;color:var(--cream)}
+  .tile figcaption h3{font-size:1.45rem}
+  .tile figcaption p{font-size:.86rem;color:var(--sand)}
+  .t-a{grid-column:span 2;grid-row:span 2}
+  .t-b{grid-row:span 2}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.4rem}
+  .chip{padding:.55rem 1rem;border-radius:999px;border:1px solid var(--tan);background:rgba(245,241,234,.6);font-size:.88rem;font-weight:600;color:var(--muted)}
+  .chip b{color:var(--brown);font-weight:700}
+
+  /* menu */
+  .menu{position:relative;overflow:hidden}
+  .menu::before{content:"";position:absolute;width:720px;height:720px;left:-260px;top:10%;background:radial-gradient(circle,rgba(215,201,184,.75),transparent 65%);pointer-events:none}
+  .menu-intro{text-align:center;max-width:700px;margin:0 auto 3.6rem;position:relative}
+  .menu-intro .eyebrow::after{content:"";width:28px;height:1px;background:var(--tan)}
+  .menu-intro .lead{margin-inline:auto}
+  .welcome{display:block;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--brown);margin-top:1.2rem}
+  .menu-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:2.4rem;align-items:stretch;position:relative}
+  .menu-photo{position:relative;border-radius:240px 240px var(--radius) var(--radius);overflow:hidden;min-height:560px;margin:0;box-shadow:0 30px 60px -25px rgba(74,52,42,.45)}
+  .menu-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .menu-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(74,52,42,.92) 0%,rgba(74,52,42,.15) 45%,transparent 70%)}
+  .menu-photo figcaption{position:absolute;left:2rem;right:2rem;bottom:2rem;z-index:1;text-align:center}
+  .menu-photo figcaption span{display:block;font-family:var(--serif);font-style:italic;font-size:1.9rem;color:var(--cream);line-height:1.15}
+  .menu-photo figcaption small{color:var(--sand);font-size:.9rem}
+  .menu-card{position:relative;background:linear-gradient(170deg,rgba(215,201,184,.7),rgba(215,201,184,.35));border-radius:var(--radius);padding:clamp(2.2rem,4vw,3.6rem) clamp(1.6rem,4vw,3.6rem)}
+  .menu-card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(125,90,68,.4);border-radius:12px;pointer-events:none}
+  .menu-card::after{content:"";position:absolute;inset:17px;border:1px solid rgba(125,90,68,.16);border-radius:9px;pointer-events:none}
+  .menu-card-head{text-align:center;margin-bottom:1.8rem}
+  .menu-card-head small{display:block;letter-spacing:.34em;text-transform:uppercase;font-size:.7rem;color:var(--brown);font-weight:700}
+  .menu-card-head h3{font-size:clamp(2.2rem,4vw,3rem);font-weight:400;font-style:italic;margin:.3rem 0}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:.9rem;color:var(--brown);font-size:.8rem}
+  .ornament::before,.ornament::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--brown))}
+  .ornament::after{transform:scaleX(-1)}
+  .menu-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:.2rem 1.6rem;margin-bottom:1.6rem;border-bottom:1px solid rgba(125,90,68,.3);position:relative}
+  .tab{background:none;border:0;padding:.85rem 0;font:400 1.08rem var(--serif);color:var(--muted);cursor:pointer;position:relative;transition:color .25s}
+  .tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brown);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .tab:hover{color:var(--espresso)}
+  .tab.active{color:var(--espresso);font-style:italic}
+  .tab.active::after{transform:scaleX(1)}
+  .menu-panel{display:none;position:relative}
+  .menu-panel.active{display:block;animation:fade .5s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+  .item{padding:1.15rem 0}
+  .item + .item{border-top:1px solid rgba(125,90,68,.16)}
+  .item-top{display:flex;align-items:baseline;gap:.75rem}
+  .item h4{font-family:var(--serif);font-size:1.32rem;font-weight:500;letter-spacing:-.005em}
+  .item .fill{flex:1;min-width:24px;border-bottom:2px dotted rgba(125,90,68,.4);transform:translateY(-5px)}
+  .item .price{font-family:var(--serif);font-size:1.3rem;color:var(--brown);font-weight:600;white-space:nowrap}
+  .item .price s{color:var(--muted);font-size:.9rem;margin-right:.4rem;font-weight:400}
+  .item .price.daily{font-style:italic;font-size:1.05rem;color:var(--muted);font-weight:400}
+  .item .sq{font-family:var(--serif);font-style:italic;font-size:.92rem;color:var(--brown);margin-top:.1rem}
+  .item p{color:var(--espresso);opacity:.8;font-size:.9rem;margin-top:.4rem;max-width:58ch}
+  .badge{display:inline-block;font-family:var(--sans);font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);background:var(--brown);padding:.25rem .62rem;border-radius:999px;margin-left:.5rem;vertical-align:middle;transform:translateY(-2px)}
+  .menu-note{text-align:center;margin-top:1.6rem;font-family:var(--serif);font-style:italic;font-size:.92rem;color:var(--muted)}
+  .menu-cta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1rem 1.6rem;margin-top:3rem;text-align:center}
+  .menu-cta p{font-family:var(--serif);font-size:1.25rem}
+  .menu-cta p em{color:var(--brown)}
+
+  /* gallery */
+  .gallery{background:var(--cream-2);padding-bottom:0}
+  .gal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;padding:0 .6rem .6rem}
+  .gal-grid button{border:0;padding:0;cursor:zoom-in;aspect-ratio:3/4;overflow:hidden;border-radius:12px;background:var(--sand)}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .6s;filter:saturate(.95)}
+  .gal-grid button:hover img{transform:scale(1.06);filter:saturate(1.1)}
+  .lightbox{position:fixed;inset:0;background:rgba(46,32,26,.95);display:none;place-items:center;z-index:100;padding:4vw}
+  .lightbox.open{display:grid}
+  .lightbox img{max-height:86vh;max-width:90vw;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .lb-btn{position:absolute;background:rgba(245,241,234,.12);border:1px solid rgba(215,201,184,.35);color:var(--cream);width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:1.4rem;display:grid;place-items:center}
+  .lb-btn:hover{background:var(--cream);color:var(--espresso)}
+  .lb-close{top:24px;right:24px}.lb-prev{left:24px;top:50%;translate:0 -50%}.lb-next{right:24px;top:50%;translate:0 -50%}
+
+  /* reviews */
+  .reviews{overflow:hidden}
+  .reviews-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3.2rem}
+  .score-inline{display:flex;align-items:center;gap:1.6rem;background:var(--espresso);color:var(--cream);border-radius:var(--radius);padding:1.3rem 1.7rem}
+  .score-inline .big{font-family:var(--serif);font-size:3.6rem;font-weight:700;line-height:1}
+  .score-inline .stars{color:var(--sand)}
+  .score-inline small{display:block;font-size:.82rem;color:var(--sand)}
+  .bars{display:grid;gap:.32rem;width:190px}
+  .bar{display:grid;grid-template-columns:10px 1fr 28px;align-items:center;gap:.6rem;font-size:.75rem;color:var(--sand)}
+  .bar i{display:block;height:6px;border-radius:99px;background:rgba(245,241,234,.15);overflow:hidden}
+  .bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--sand);border-radius:99px}
+  .bar span:last-child{text-align:right}
+  .carousel{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);padding:.6rem 0}
+  .track{display:flex;width:max-content;animation:slideRight 55s linear infinite}
+  .carousel:hover .track{animation-play-state:paused}
+  @keyframes slideRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  .quote{position:relative;flex-shrink:0;width:min(430px,82vw);margin-right:1.4rem;border:1px solid rgba(178,150,125,.45);border-radius:var(--radius);padding:2rem 2rem 1.7rem;background:linear-gradient(160deg,rgba(215,201,184,.65),rgba(215,201,184,.25));display:flex;flex-direction:column;transition:border-color .3s}
+  .quote:hover{border-color:var(--brown)}
+  .quote::before{content:"\201C";position:absolute;top:.4rem;right:1.4rem;font-family:var(--serif);font-size:6rem;line-height:1;color:var(--brown);opacity:.22}
+  .quote .stars{font-size:.9rem;margin-bottom:.9rem}
+  .quote blockquote{font-family:var(--serif);font-size:1.18rem;line-height:1.5;font-weight:400;flex:1}
+  .quote footer{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid rgba(125,90,68,.25);display:flex;align-items:center;gap:.8rem;font-size:.85rem;color:var(--muted)}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--espresso);display:grid;place-items:center;font-weight:800;color:var(--sand);font-family:var(--serif)}
+  .quote footer b{color:var(--espresso);display:block;font-size:.95rem}
+  .g-tag{margin-left:auto;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--brown)}
+
+  /* visit */
+  .visit{background:var(--cream-2)}
+  .visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:stretch}
+  .info{display:grid;gap:1rem;align-content:start}
+  .info-row{display:flex;gap:1rem;padding:1.2rem 1.3rem;border-radius:16px;background:var(--sand);align-items:flex-start}
+  .info-row svg{width:22px;height:22px;color:var(--brown);flex-shrink:0;margin-top:3px}
+  .info-row small{display:block;color:var(--brown);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .info-row a:hover{color:var(--brown)}
+  .hours{width:100%;border-collapse:collapse;margin-top:.4rem;font-size:.92rem}
+  .hours td{padding:.28rem 0}
+  .hours td:last-child{text-align:right}
+  .hours tr.today{color:var(--brown);font-weight:700}
+  .map{border-radius:var(--radius);overflow:hidden;min-height:460px;border:1px solid var(--tan)}
+  .map iframe{width:100%;height:100%;min-height:460px;border:0;filter:sepia(.25) saturate(.85)}
+
+  /* cta + footer (dark band) */
+  .cta{text-align:center;position:relative;overflow:hidden;background:var(--espresso);color:var(--cream)}
+  .cta::before{content:"";position:absolute;width:700px;height:700px;left:50%;top:-350px;translate:-50% 0;background:radial-gradient(circle,rgba(125,90,68,.6),transparent 65%);pointer-events:none}
+  .cta .wrap{position:relative}
+  .cta .eyebrow{color:var(--sand)}
+  .cta .eyebrow::before{background:var(--tan)}
+  .cta h2 em{color:var(--sand)}
+  .cta .lead{color:rgba(245,241,234,.78)}
+  .cta .btn-aqua{background:var(--cream);color:var(--espresso)}
+  .cta .btn-aqua:hover{background:var(--sand)}
+  .cta .btn-ghost{border-color:rgba(215,201,184,.5);color:var(--cream)}
+  .cta .btn-ghost:hover{border-color:var(--sand);color:var(--sand);background:transparent}
+  .cta h2{font-size:clamp(2.4rem,6vw,4.8rem);max-width:16ch;margin-inline:auto}
+  .cta .hero-actions{justify-content:center}
+  footer.site{background:var(--espresso);border-top:1px solid rgba(215,201,184,.18);padding:2.4rem 0;color:var(--sand);font-size:.88rem}
+  footer.site .logo-mark{background:var(--sand);color:var(--espresso);box-shadow:none}
+  footer.site .logo-text b{color:var(--cream)}
+  footer.site .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .nav-links,.topbar .tb-addr{display:none}
+    .burger{display:grid}
+    .mobile-menu{position:fixed;inset:0;background:radial-gradient(circle at 80% 0%,rgba(215,201,184,.9),transparent 55%),var(--cream);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;gap:.4rem;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+    .mobile-menu.open{transform:none}
+    .mobile-menu .mm-top{position:absolute;top:22px;left:8vw;right:6vw;display:flex;justify-content:space-between;align-items:center}
+    .mobile-menu .close{width:46px;height:46px;border-radius:50%;background:rgba(215,201,184,.6);border:1px solid var(--tan);color:var(--espresso);font-size:1.1rem;cursor:pointer}
+    .mm-link{font-family:var(--serif);font-size:2.4rem;padding:.35rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+    .mm-link i{font-family:var(--sans);font-style:normal;font-size:.8rem;color:var(--brown);letter-spacing:.1em}
+    .mm-foot{margin-top:2rem;display:flex;flex-direction:column;gap:1rem;color:var(--muted);font-size:.9rem}
+    .hero .wrap,.about .wrap,.reviews .wrap,.visit .wrap{grid-template-columns:1fr}
+    .hero-visual{max-width:520px;width:100%;margin-inline:auto}
+    .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:220px}
+    .t-a{grid-column:span 2}
+    .menu-layout{grid-template-columns:1fr}
+    .menu-photo{min-height:340px;border-radius:180px 180px var(--radius) var(--radius)}
+    .gal-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:600px){
+    .nav-cta .btn-aqua,.topbar .tb-hours{display:none}
+    .logo-text small{display:none}
+    .nav-bar{padding-left:.55rem}
+    .pillars{grid-template-columns:1fr}
+    .bento{grid-template-columns:1fr;grid-auto-rows:240px}
+    .t-a,.t-b{grid-column:auto;grid-row:auto}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .menu-tabs{gap:.2rem 1.2rem}
+    .tab{font-size:.98rem}
+    .bars{display:none}
+    .rating-card{right:0}
+  }
+  @media (prefers-reduced-motion:reduce){.carousel{overflow-x:auto}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="topbar">
+    <div class="wrap">
+      <span><i class="tb-dot" id="tbDot"></i><span id="tbStatus">Hapur çdo ditë · 7:00 – 23:00</span></span>
+      <div class="tb-right">
+        <span class="tb-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Enver Maloku Nr. 4, Prishtinë</span>
+        <span class="tb-hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Çdo ditë 7:00 – 23:00</span>
+        <a href="tel:+38343808008"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+383 43 808 008</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="nav-bar">
+      <a href="#top" class="logo" aria-label="Artizan, faqja kryesore">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><g fill="currentColor"><path d="M12 6.6c-1-1.3-1-3 0-4.3 1 1.3 1 3 0 4.3z"/><path d="M12 10.2c-2.3 0-3.8-1.4-4.2-3.6 2.3 0 3.8 1.4 4.2 3.6z"/><path d="M12 10.2c2.3 0 3.8-1.4 4.2-3.6-2.3 0-3.8 1.4-4.2 3.6z"/><path d="M12 13.9c-2.3 0-3.8-1.4-4.2-3.6 2.3 0 3.8 1.4 4.2 3.6z"/><path d="M12 13.9c2.3 0 3.8-1.4 4.2-3.6-2.3 0-3.8 1.4-4.2 3.6z"/><path d="M12 17.6c-2.3 0-3.8-1.4-4.2-3.6 2.3 0 3.8 1.4 4.2 3.6z"/><path d="M12 17.6c2.3 0 3.8-1.4 4.2-3.6-2.3 0-3.8 1.4-4.2 3.6z"/></g></svg></span>
+        <span class="logo-text"><b>Artizan</b><small>Furrë artizanale</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigimi">
+        <a href="#about">Për ne</a>
+        <a href="#oven">Furra</a>
+        <a href="#menu">Menyja</a>
+        <a href="#reviews">Komentet</a>
+        <a href="#visit">Ku jemi</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="icon-btn" href="tel:+38343808008" aria-label="Thirre Artizanin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
+        <a class="btn btn-aqua" href="https://wolt.com/sq/xkx/pristina/restaurant/artizan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 016 0"/></svg>Porosit në Wolt</a>
+        <button class="burger" id="burger" aria-label="Hap menynë"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M8 16h12"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-top">
+    <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><g fill="currentColor"><path d="M12 6.6c-1-1.3-1-3 0-4.3 1 1.3 1 3 0 4.3z"/><path d="M12 10.2c-2.3 0-3.8-1.4-4.2-3.6 2.3 0 3.8 1.4 4.2 3.6z"/><path d="M12 10.2c2.3 0 3.8-1.4 4.2-3.6-2.3 0-3.8 1.4-4.2 3.6z"/><path d="M12 13.9c-2.3 0-3.8-1.4-4.2-3.6 2.3 0 3.8 1.4 4.2 3.6z"/><path d="M12 13.9c2.3 0 3.8-1.4 4.2-3.6-2.3 0-3.8 1.4-4.2 3.6z"/><path d="M12 17.6c-2.3 0-3.8-1.4-4.2-3.6 2.3 0 3.8 1.4 4.2 3.6z"/><path d="M12 17.6c2.3 0 3.8-1.4 4.2-3.6-2.3 0-3.8 1.4-4.2 3.6z"/></g></svg></span><span class="logo-text"><b>Artizan</b></span></a>
+    <button class="close" id="closeMenu" aria-label="Mbyll menynë">✕</button>
+  </div>
+  <a class="mm-link" href="#about">Për ne<i>01</i></a>
+  <a class="mm-link" href="#oven">Furra<i>02</i></a>
+  <a class="mm-link" href="#menu">Menyja<i>03</i></a>
+  <a class="mm-link" href="#reviews">Komentet<i>04</i></a>
+  <a class="mm-link" href="#visit">Ku jemi<i>05</i></a>
+  <div class="mm-foot">
+    <span>Enver Maloku Nr. 4, Prishtinë · Çdo ditë 7:00 – 23:00</span>
+    <a href="tel:+38343808008" style="color:var(--aqua)">+383 43 808 008</a>
+    <a class="btn btn-aqua" style="align-self:flex-start" href="https://wolt.com/sq/xkx/pristina/restaurant/artizan" target="_blank" rel="noopener">Porosit në Wolt</a>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="status" id="status"><span class="status-badge"><i class="dot"></i><span id="statusLabel">Hapur</span></span><span class="status-text" id="statusText">Hapur çdo ditë · <b>7:00 – 23:00</b></span></span>
+      <h1>Bukë me <em>shpirt,</em><br>e pjekun n’Prishtinë.</h1>
+      <p class="lead">Artizan është furrë artizanale bash n’rrugën Enver Maloku. Sourdough krokant, kroasanë me gjalpë, bageta të arta e sanduiçe të freskëta — e kafja me çajin turk të presin n’tavolinë.</p>
+      <div class="hero-actions">
+        <a class="btn btn-aqua" href="https://wolt.com/sq/xkx/pristina/restaurant/artizan" target="_blank" rel="noopener">
+          Porosit në Wolt
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#visit">Hajde te furra</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>4.7★</b><small>Vlerësimi në Google</small></div>
+        <div><b>273</b><small>Komente</small></div>
+        <div><b>7–23</b><small>Hapur çdo ditë</small></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="main"><img src="images/sourdough.jpg" alt="Bukë sourdough të sapopjekura në raft te Artizani"></div>
+      <div class="small"><img src="images/croissant.jpg" alt="Kroasan i artë në pjatë"></div>
+      <div class="rating-card">
+        <div class="score">4.7</div>
+        <div><div class="stars">★★★★★</div><small>273 komente në Google</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Sourdough</span><span>Kroasanë</span><span>Bageta</span><span>Çabata</span><span>Brioshe</span><span>Fokaçë me ullinj</span><span>Pretzel</span><span>Danishe</span><span>Ekler</span><span>Kanoli</span><span>Çaj turk</span>
+    <span>Sourdough</span><span>Kroasanë</span><span>Bageta</span><span>Çabata</span><span>Brioshe</span><span>Fokaçë me ullinj</span><span>Pretzel</span><span>Danishe</span><span>Ekler</span><span>Kanoli</span><span>Çaj turk</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-img reveal">
+      <img src="images/interior.jpg" alt="Brendia e ndritshme e Artizanit me tavolina druri dhe banakun e bukës">
+      <div class="tag">Enver Maloku Nr. 4 · Prishtinë</div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Furra jonë</span>
+      <h2>Furrë e vërtetë <em>artizanale,</em> bash n’zemër të Prishtinës.</h2>
+      <p class="lead">Çdo mëngjes prej orës 7 raftet mbushen me sourdough krokant, bageta, çabata e brioshe të butë, krejt pranë kroasanëve, danisheve e rolleve me kanellë. Ulu për një kafe a një gotë çaj turk, merre një sanduiç për drekë, ose merre një bukë për shpi.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14c0-4.4 3.6-8 8-8s8 3.6 8 8v4H4z"/><path d="M8 10l1 3M12 9v4M16 10l-1 3"/></svg>
+          <h3>E pjekun sot</h3>
+          <p>Bukë e pasta të bame këtu, çdo ditë.</p>
+        </div>
+        <div class="pillar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 9h12v5a5 5 0 01-5 5h-2a5 5 0 01-5-5z"/><path d="M17 11h1.5a2 2 0 010 4H17M9 3c0 1.5 1 1.5 1 3M13 3c0 1.5 1 1.5 1 3"/></svg>
+          <h3>Ulu e rri</h3>
+          <p>Kafe, çaj turk e mëngjes n’tavolinë.</p>
+        </div>
+        <div class="pillar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h3>7 ditë</h3>
+          <p>Hapur çdo ditë prej 7:00 deri n’23:00.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FROM THE OVEN -->
+<section class="oven" id="oven">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Prej furre</span>
+        <h2>Për çka <em>kthehet</em> dynjaja.</h2>
+      </div>
+      <p class="lead" style="max-width:40ch">Direkt prej banakut — gjanat ma të përmendura n’komentet tona në Google.</p>
+    </div>
+    <div class="bento">
+      <figure class="tile t-a reveal">
+        <img src="images/pastries.jpg" alt="Rolle me kanellë, babka, pasta e simite në dërrasë">
+        <figcaption><h3>Pasta &amp; rolle të ëmbla</h3><p>Rolle me kanellë, babka, danishe e simite me susam</p></figcaption>
+      </figure>
+      <figure class="tile t-b reveal">
+        <img src="images/pretzels.jpg" alt="Pretzel të butë në ekspozitë">
+        <figcaption><h3>Pretzel</h3><p>Me kripë, të butë, të artë</p></figcaption>
+      </figure>
+      <figure class="tile reveal">
+        <img src="images/danishes.jpg" alt="Kroasan, roll me kanellë, danishe me krem e pasta në pjata">
+        <figcaption><h3>Kroasanë</h3><p>Me gjalpë, fletë-fletë</p></figcaption>
+      </figure>
+      <figure class="tile reveal">
+        <img src="images/sandwich.jpg" alt="Sanduiç n’bagetë e simite me susam të mbështjellë n’letër">
+        <figcaption><h3>Sanduiçe</h3><p>N’bagetë, brioshe &amp; çabata</p></figcaption>
+      </figure>
+    </div>
+    <div class="chips reveal">
+      <span class="chip"><b>Kroasanë</b> · në 20 komente</span>
+      <span class="chip"><b>Sourdough</b> · 11</span>
+      <span class="chip"><b>Bageta</b> · 6</span>
+      <span class="chip"><b>Çabata</b> · 4</span>
+      <span class="chip"><b>Bukë artizanale</b> · 3</span>
+      <span class="chip"><b>Brioshe</b> · 3</span>
+      <span class="chip"><b>Ekler</b> · 2</span>
+      <span class="chip"><b>Kanoli</b> · 2</span>
+      <span class="chip"><b>Fokaçë me ullinj</b> · 2</span>
+      <span class="chip"><b>Çaj turk</b> · 2</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-intro reveal">
+      <span class="eyebrow">Menyja</span>
+      <h2>Merre një karrige, <em>rri pak me ne.</em></h2>
+      <p class="lead">Burgera, sanduiçe e sallata n’brioshen, bagetën e çabatën tonë — me lëngje të freskëta e diçka t’ëmbël prej banakut.</p>
+      <span class="welcome">Mirë se na erdhët.</span>
+    </div>
+
+    <div class="menu-layout">
+      <figure class="menu-photo reveal">
+        <img src="images/coffee.jpg" alt="Kroasan, kapuçino e çaj turk në tavolinë te Artizani">
+        <figcaption><span>Kafe, çaj &amp; një kroasan i nxehtë</span><small>N’tavolinë, çdo ditë prej 7:00</small></figcaption>
+      </figure>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-head">
+          <small>Artizan · Prishtinë</small>
+          <h3>Menyja</h3>
+          <div class="ornament">✦</div>
+        </div>
+
+        <div class="menu-tabs" role="tablist">
+          <button class="tab active" data-tab="burgers" role="tab">Burgera</button>
+          <button class="tab" data-tab="sandwiches" role="tab">Sanduiçe &amp; Sallata</button>
+          <button class="tab" data-tab="bakery" role="tab">Furra</button>
+          <button class="tab" data-tab="drinks" role="tab">Pije</button>
+        </div>
+
+        <div class="menu-panel active" id="burgers">
+          <div class="item">
+            <div class="item-top"><h4>Combo Pule<span class="badge">Ofertë</span></h4><i class="fill"></i><span class="price"><s>€5.50</s>€4.40</span></div>
+            <div class="sq">Krejt pakoja n’një çmim</div>
+            <p>Burger pule, pomfrit e një Coca-Cola.</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Burger Pule</h4><i class="fill"></i><span class="price">€4.00</span></div>
+            <div class="sq">Klasiku i shpisë</div>
+            <p>Salcë domatesh, salcë e bardhë e shpisë me nenexhik, limon &amp; hudhër, sallatë, domate, qepë e kuqe e tranguj turshi n’brioshe. Me pomfrit.</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Burger Vegjetarian</h4><i class="fill"></i><span class="price">€3.50</span></div>
+            <div class="sq">Pa mish, me plot shije</div>
+            <p>Falafel prej qiqrash me fasule të bardha, qimnon, koriandër e majdanoz, jogurt me kopër, e sallatë me qepë të kuqe, domate të thata &amp; kaperi n’brioshe. Me pomfrit.</p>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="sandwiches">
+          <div class="item">
+            <div class="item-top"><h4>Sanduiç Pule Teriyaki<span class="badge">Hit</span></h4><i class="fill"></i><span class="price">€4.20</span></div>
+            <div class="sq">Ma i porosituni, s’ka lojë</div>
+            <p>Pulë n’salcë teriyaki (soje, xhenxhefil, hudhër, sheqer kafe), rukolë, salcë Cezar, sallatë e tranguj turshi n’brioshe. Me pomfrit.</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Sanduiç Tuna</h4><i class="fill"></i><span class="price">€3.50</span></div>
+            <div class="sq">I lehtë e i freskët</div>
+            <p>Tunë me selino, qepë të kuqe, misër t’ëmbël e majonezë n’bagetë integrale me rukolë. Me pomfrit.</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Sallatë Cezar</h4><i class="fill"></i><span class="price">€5.00</span></div>
+            <div class="sq">Për ata që e mbajnë formën</div>
+            <p>Pulë krokante, kroton prej çabate të thekun, sallatë ajsberg e parmezan me salcë Cezar.</p>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="bakery">
+          <div class="item">
+            <div class="item-top"><h4>Bukë</h4><i class="fill"></i><span class="price daily">e pjekun sot</span></div>
+            <div class="sq">Prej furre direkt n’tavolinë</div>
+            <p>Sourdough, bageta, çabata, brioshe e fokaçë me ullinj.</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Pasta &amp; ëmbëlsira</h4><i class="fill"></i><span class="price daily">te banaku</span></div>
+            <div class="sq">Për qejf t’mirë</div>
+            <p>Kroasanë, kroasanë me çokollatë, danishe, rolle me kanellë, pretzel, ekler, kanoli e torta.</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Kifle<span class="badge">Hit</span></h4><i class="fill"></i><span class="price">€0.50</span></div>
+            <div class="sq">E butë e e ngrohtë</div>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Pomfrit</h4><i class="fill"></i><span class="price">€0.80</span></div>
+            <div class="sq">Krokant, si duhet</div>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="drinks">
+          <div class="item">
+            <div class="item-top"><h4>Kafe &amp; çaj turk</h4><i class="fill"></i><span class="price daily">n’tavolinë</span></div>
+            <div class="sq">Për muhabet të gjatë</div>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Lëngje të freskëta</h4><i class="fill"></i><span class="price">€1.50</span></div>
+            <div class="sq">Zgjedhe vetë</div>
+            <p>Pjeshkë, mollë, dredhëz, qershi, fruta mali, boronicë, portokall ose karotë.</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Coca-Cola · Schweppes · Ice Tea</h4><i class="fill"></i><span class="price">€1.50</span></div>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Ujë Rugove</h4><i class="fill"></i><span class="price">€0.90</span></div>
+            <div class="sq">Uji i bjeshkëve</div>
+          </div>
+        </div>
+
+        <p class="menu-note">Çmimet sipas Wolt-it</p>
+      </div>
+    </div>
+
+    <div class="menu-cta reveal">
+      <p>S’ke qejf me dalë? <em>Ta sjellim na.</em></p>
+      <a class="btn btn-aqua" href="https://wolt.com/sq/xkx/pristina/restaurant/artizan" target="_blank" rel="noopener">Porosit në Wolt</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap section-head reveal">
+    <div>
+      <span class="eyebrow">Galeria</span>
+      <h2>Kqyre <em>brenda.</em></h2>
+    </div>
+    <p class="lead" style="max-width:40ch">Foto prej mysafirëve tanë në Google.</p>
+  </div>
+  <div class="gal-grid" id="galGrid"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap reviews-head">
+    <div class="reveal">
+      <span class="eyebrow">Fjalë të mira</span>
+      <h2>“Furra <em>ma e mirë</em> n’qytet.”</h2>
+    </div>
+    <div class="score-inline reveal">
+      <div><div class="big">4.7</div></div>
+      <div><div class="stars">★★★★★</div><small>273 komente në Google</small></div>
+      <div class="bars">
+        <div class="bar"><span>5</span><i style="--w:83.5%"></i><span>228</span></div>
+        <div class="bar"><span>4</span><i style="--w:9.9%"></i><span>27</span></div>
+        <div class="bar"><span>3</span><i style="--w:2.6%"></i><span>7</span></div>
+        <div class="bar"><span>2</span><i style="--w:.7%"></i><span>2</span></div>
+        <div class="bar"><span>1</span><i style="--w:3.3%"></i><span>9</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel reveal" aria-label="Komentet e klientëve">
+    <div class="track">
+        <article class="quote">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Lehtësisht një nga furrat e mia të preferuara. Më pëlqen vërtet gjithçka që bëjnë. Një furrë e vërtetë artizanale dhe patjetër një vend që e rekomandoj shumë.”</blockquote>
+          <footer><span class="avatar">A</span><div><b>Arianit S.</b>Local Guide</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Kroasanët e tyre janë ndër më të mirët që kam provuar — me gjalpë, fletë-fletë dhe të pjekur në mënyrë perfekte çdo herë. Ajo që më kthen gjithmonë është qëndrueshmëria.”</blockquote>
+          <footer><span class="avatar">O</span><div><b>Orhan O.</b>Local Guide</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Furra më e mirë në gjithë Kosovën. Nga bukët sourdough dhe sanduiçet te pastat dhe tortat, këta djem janë në majë të lojës.”</blockquote>
+          <footer><span class="avatar">F</span><div><b>Fatlum K.</b>Koment në Google</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Furra më e mirë në qytet, pa diskutim! Zgjedhje e shkëlqyer bukësh dhe kroasanë të mrekullueshëm.”</blockquote>
+          <footer><span class="avatar">F</span><div><b>Francis M.</b>Koment në Google</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Sourdough, buka brioshe, bagetat, çabatat dhe gjithçka tjetër që bëjnë janë plot shije dhe të bëra me shumë kujdes.”</blockquote>
+          <footer><span class="avatar">A</span><div><b>Arianit S.</b>Local Guide</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Sa herë që vij, gjithçka është e freskët dhe cilësia është vazhdimisht e shkëlqyer.”</blockquote>
+          <footer><span class="avatar">O</span><div><b>Orhan O.</b>Local Guide</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Lehtësisht një nga furrat e mia të preferuara. Më pëlqen vërtet gjithçka që bëjnë. Një furrë e vërtetë artizanale dhe patjetër një vend që e rekomandoj shumë.”</blockquote>
+          <footer><span class="avatar">A</span><div><b>Arianit S.</b>Local Guide</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Kroasanët e tyre janë ndër më të mirët që kam provuar — me gjalpë, fletë-fletë dhe të pjekur në mënyrë perfekte çdo herë. Ajo që më kthen gjithmonë është qëndrueshmëria.”</blockquote>
+          <footer><span class="avatar">O</span><div><b>Orhan O.</b>Local Guide</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Furra më e mirë në gjithë Kosovën. Nga bukët sourdough dhe sanduiçet te pastat dhe tortat, këta djem janë në majë të lojës.”</blockquote>
+          <footer><span class="avatar">F</span><div><b>Fatlum K.</b>Koment në Google</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Furra më e mirë në qytet, pa diskutim! Zgjedhje e shkëlqyer bukësh dhe kroasanë të mrekullueshëm.”</blockquote>
+          <footer><span class="avatar">F</span><div><b>Francis M.</b>Koment në Google</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Sourdough, buka brioshe, bagetat, çabatat dhe gjithçka tjetër që bëjnë janë plot shije dhe të bëra me shumë kujdes.”</blockquote>
+          <footer><span class="avatar">A</span><div><b>Arianit S.</b>Local Guide</div><span class="g-tag">Google</span></footer>
+        </article>
+        <article class="quote" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Sa herë që vij, gjithçka është e freskët dhe cilësia është vazhdimisht e shkëlqyer.”</blockquote>
+          <footer><span class="avatar">O</span><div><b>Orhan O.</b>Local Guide</div><span class="g-tag">Google</span></footer>
+        </article>
+    </div>
+  </div>
+  <div class="wrap" style="text-align:center;margin-top:2.6rem">
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.2rem;font-style:italic">Komentet janë përkthyer nga anglishtja.</p>
+    <a class="btn btn-ghost" href="https://www.google.com/maps/place/?q=place_id:ChIJEwRkfsOeVBMRFV-AB1vDgho" target="_blank" rel="noopener">Lexoji krejt 273 komentet në Google</a>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="info reveal">
+      <div>
+        <span class="eyebrow">Ku jemi</span>
+        <h2>Hajde për <em>bukë t’freskët.</em></h2>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <div><small>Adresa</small><a href="https://www.google.com/maps/dir/?api=1&destination=Artizan%2C%20Enver%20Maloku%20Nr.%204%2C%20Prishtin%C3%AB&destination_place_id=ChIJEwRkfsOeVBMRFV-AB1vDgho" target="_blank" rel="noopener">Enver Maloku Nr. 4, Prishtinë 10000, Kosovë</a><br><span style="opacity:.75;font-size:.85rem">Plus Code: M52C+WF Pristina</span></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
+        <div><small>Telefoni</small><a href="tel:+38343808008">+383 43 808 008</a></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div style="flex:1"><small>Orari</small>
+          <table class="hours" id="hours"></table>
+        </div>
+      </div>
+      <div class="hero-actions" style="margin-top:.4rem">
+        <a class="btn btn-aqua" href="https://www.google.com/maps/dir/?api=1&destination=Artizan%2C%20Enver%20Maloku%20Nr.%204%2C%20Prishtin%C3%AB&destination_place_id=ChIJEwRkfsOeVBMRFV-AB1vDgho" target="_blank" rel="noopener">Na gjej n’hartë</a>
+        <a class="btn btn-ghost" href="tel:+38343808008">Na thirr</a>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Harta me furrën Artizan në Prishtinë" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Artizan%20Bakery%2C%20Enver%20Maloku%20Nr.%204%2C%20Prishtin%C3%AB&ll=42.6522852,21.1712133&z=17&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap reveal">
+    <span class="eyebrow">Hapur çdo ditë</span>
+    <h2>Buka e nxehtë <em>po t’pret.</em></h2>
+    <p class="lead" style="margin-inline:auto">Kalo prej orës 7, ose porosite Artizanin deri te dera jote.</p>
+    <div class="hero-actions">
+      <a class="btn btn-aqua" href="https://wolt.com/sq/xkx/pristina/restaurant/artizan" target="_blank" rel="noopener">Porosit në Wolt</a>
+      <a class="btn btn-ghost" href="#visit">Hajde na vizito</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="logo-mark" style="width:36px;height:36px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><g fill="currentColor"><path d="M12 6.6c-1-1.3-1-3 0-4.3 1 1.3 1 3 0 4.3z"/><path d="M12 10.2c-2.3 0-3.8-1.4-4.2-3.6 2.3 0 3.8 1.4 4.2 3.6z"/><path d="M12 10.2c2.3 0 3.8-1.4 4.2-3.6-2.3 0-3.8 1.4-4.2 3.6z"/><path d="M12 13.9c-2.3 0-3.8-1.4-4.2-3.6 2.3 0 3.8 1.4 4.2 3.6z"/><path d="M12 13.9c2.3 0 3.8-1.4 4.2-3.6-2.3 0-3.8 1.4-4.2 3.6z"/><path d="M12 17.6c-2.3 0-3.8-1.4-4.2-3.6 2.3 0 3.8 1.4 4.2 3.6z"/><path d="M12 17.6c2.3 0 3.8-1.4 4.2-3.6-2.3 0-3.8 1.4-4.2 3.6z"/></g></svg></span><span class="logo-text"><b style="font-size:1.25rem">Artizan</b></span></a>
+    <span>Furrë artizanale · Enver Maloku Nr. 4, Prishtinë · +383 43 808 008</span>
+    <span>© <span id="yr"></span> Artizan</span>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Mbyll">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Para">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Tjetra">›</button>
+</div>
+
+<script>
+  // Photos from the Artizan Google Maps listing
+  const G = 'images/';
+  const photos = [
+    ['sourdough','Bukë sourdough në raft'],
+    ['pastries','Pasta e simite të ndryshme'],
+    ['coffee','Kroasan, kapuçino e çaj turk'],
+    ['burger','Burger me pomfrit'],
+    ['interior','Brendia me tavolina druri'],
+    ['croissant','Kroasan e kulaç i ëmbël'],
+    ['breakfast','Mëngjes me vezë syze'],
+    ['pretzels','Pretzel të butë'],
+    ['sandwich','Sanduiç n’bagetë e simite'],
+    ['danishes','Kroasan, roll me kanellë e danishe']
+  ];
+  const grid = document.getElementById('galGrid');
+  photos.forEach(([id, alt], i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Hap foton: ' + alt);
+    b.innerHTML = `<img loading="lazy" src="${G}${id}.jpg" alt="${alt}">`;
+    b.onclick = () => openLb(i);
+    grid.appendChild(b);
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+  let cur = 0;
+  function show(i){ cur = (i + photos.length) % photos.length; lbImg.src = G + photos[cur][0] + '.jpg'; lbImg.alt = photos[cur][1]; }
+  function openLb(i){ show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); }
+  function closeLb(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); }
+  document.getElementById('lbClose').onclick = closeLb;
+  document.getElementById('lbPrev').onclick = () => show(cur - 1);
+  document.getElementById('lbNext').onclick = () => show(cur + 1);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  // Menu tabs
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  }));
+
+  // Hours + live open status (Prishtina time)
+  const days = ['E hënë','E martë','E mërkurë','E enjte','E premte','E shtunë','E diel'];
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Belgrade' }));
+  const todayIdx = (now.getDay() + 6) % 7;
+  document.getElementById('hours').innerHTML = days.map((d, i) =>
+    `<tr class="${i === todayIdx ? 'today' : ''}"><td>${d}${i === todayIdx ? ' · sot' : ''}</td><td>7:00 – 23:00</td></tr>`).join('');
+  const h = now.getHours();
+  const open = h >= 7 && h < 23;
+  const st = document.getElementById('status');
+  document.getElementById('statusLabel').textContent = open ? 'Hapur tash' : 'Mbyllur';
+  document.getElementById('statusText').innerHTML = open
+    ? 'E nxehtë prej furre deri n’<b>23:00</b>'
+    : 'Hajt, shihemi ' + (h < 7 ? 'sot' : 'nesër') + ' n’<b>7:00</b>';
+  if (!open) st.classList.add('is-closed');
+  document.getElementById('tbStatus').textContent = open ? 'Hapur tash · deri n’23:00' : 'Mbyllur · hapemi ' + (h < 7 ? 'sot' : 'nesër') + ' n’7:00';
+  if (!open) document.getElementById('tbDot').classList.add('off');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Nav
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+  const mm = document.getElementById('mobileMenu');
+  document.getElementById('burger').onclick = () => mm.classList.add('open');
+  document.getElementById('closeMenu').onclick = () => mm.classList.remove('open');
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+  // Active section in nav
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['about','oven','menu','reviews','visit'].forEach(id => spy.observe(document.getElementById(id)));
+  const heroEl = document.querySelector('.hero');
+  new IntersectionObserver(es => { if (es[0].isIntersecting) links.forEach(a => a.classList.remove('active')); }, { rootMargin: '-45% 0px -50% 0px' }).observe(heroEl);
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
